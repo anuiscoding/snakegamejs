@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+:root {
+    /*primary background color*/
+    --bg-primary-color: rgb(22, 22, 22);
+    --bg-fill-color: rgb(247, 85, 85);
+    --bg-food-color: rgb(252, 252, 120);
+    --bg-modal-color: rgba(128, 128, 128, 0.348);
+
+    /*primary text content color*/
+    --text-primary-color: rgb(244, 244, 244);
+
+    /*spacing varibles*/
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 40px;
+
+    /*Border primary colour*/
+    --border-primary-color: #494949;
+
+    /*Border radius*/
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 24px;
+    --radius-round: 50%;
+    --radius-pill: 9999px;
+}
+
+html {
+    background-color: var(--bg-primary-color);
+    color: var(--text-primary-color);
+}
+
+main,
+section {
+    width: 100%;
+    height: 100%;
+}
+
+section {
+    padding: var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+section .infos {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.info {
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--border-primary-color);
+    border-radius: var(--radius-sm);
+}
+
+.board {
+    border: 1px solid var(--border-primary-color);
+    /* height: 100%; */
+    flex-grow: 1;
+    /*this means, cover all the left over space inside the parent*/
+    /* display: flex; */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(25px, 1fr));
+    grid-template-rows: repeat(auto-fill, minmax(25px, 1fr));
+}
+
+.block{
+    border: 1px solid var(--border-primary-color);
+    /* flex-shrink: 0; avoids shrinking the object(s) if parent is display: flex; */
+}
+.fill{
+    background-color: var(--bg-fill-color);
+}
+.food{
+    background-color: var(--bg-food-color);
+}
+
+.modal{
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-modal-color);
+    backdrop-filter: blur(4px);
+}
+
+.modal .startgame,
+.modal .gameover{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.modal .gameover{
+    display: none;
+}
+
+.btn{
+    padding: var(--space-xs) var(--space-2xl);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn:hover{
+    transform: scale(1.1);
+}
