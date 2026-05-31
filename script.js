@@ -17,14 +17,15 @@ const blocks = []
 let snake = [{ x: 10, y: 23 }]
 
 let intervalid = null;
-let direction = null;
+let timeintervalid = null;
+let direction = "right";
 
-let highscore =localStorage.getItem("highscore")||0;
+let highscore = localStorage.getItem("highscore") || 0;
 let score = 0;
-let time = 0;
-gamespeed = 1000-(600+score*25);
+let time = `00-00`;
+gamespeed = 1000 - (600 + score * 25);
 
-let food = {x:Math.floor(Math.random()*rows), y:Math.floor(Math.random()*cols)}
+let food = { x: Math.floor(Math.random() * rows), y: Math.floor(Math.random() * cols) }
 
 for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
@@ -38,15 +39,15 @@ for (let row = 0; row < rows; row++) {
 
 function render() {
     let head = null;
-    let atefood=false;
+    let atefood = false;
 
     blocks[`${food.x}-${food.y}`].classList.add("food");
 
-    if(score>highscore){
-        highscore=score; 
-        localStorage.setItem("highscore", highscore.toString());  
+    if (score > highscore) {
+        highscore = score;
+        localStorage.setItem("highscore", highscore.toString());
     }
-    scoreElm.innerText=score;
+    scoreElm.innerText = score;
 
     if (direction === "left") {
         head = { x: snake[0].x, y: snake[0].y - 1 }
@@ -64,51 +65,65 @@ function render() {
         head = { x: snake[0].x + 1, y: snake[0].y };
         // snake.unshift(head);
     }
-    
+
 
     if (head) {
-        if(head.x===food.x && head.y===food.y){
+        if (head.x === food.x && head.y === food.y) {
             // alert("snake ate food");
-            score =score+10;
+            score = score + 10;
             blocks[`${food.x}-${food.y}`].classList.remove("food");
-            food = {x:Math.floor(Math.random()*rows), y:Math.floor(Math.random()*cols)}
-            atefood=true;
+            food = { x: Math.floor(Math.random() * rows), y: Math.floor(Math.random() * cols) }
+            atefood = true;
         }
-        if(head.x<0 || head.x>=rows || head.y<0 || head.y>=cols){
+        if (head.x < 0 || head.x >= rows || head.y < 0 || head.y >= cols) {
             // alert("gameover");
             clearInterval(intervalid);
-            modal.style.display="flex"
-            startGameModal.style.display="none"
-            gameoverModal.style.display="flex";
+            clearInterval(timeintervalid);
+            modal.style.display = "flex"
+            startGameModal.style.display = "none"
+            gameoverModal.style.display = "flex";
             return;
         }
-        if(!atefood){
+        if (!atefood) {
             let growstop = snake.pop();
             blocks[`${growstop.x}-${growstop.y}`].classList.remove("fill");
         }
-        snake.forEach(segment=>{
-            if(segment.x===head.x&&segment.y===head.y){
+        snake.forEach(segment => {
+            if (segment.x === head.x && segment.y === head.y) {
                 clearInterval(intervalid);
-                modal.style.display="flex"
-                startGameModal.style.display="none"
-                gameoverModal.style.display="flex";
+                clearInterval(timeintervalid);
+                modal.style.display = "flex"
+                startGameModal.style.display = "none"
+                gameoverModal.style.display = "flex";
                 return;
             }
         })
         snake.unshift(head);
-        
+
     }
     snake.forEach(segment => {
         blocks[`${segment.x}-${segment.y}`].classList.add("fill")
     })
 }
 
-function startgame(){
-    modal.style.display="none";
-    highscoreElm.innerText=highscore;
+function startgame() {
+    modal.style.display = "none";
+    highscoreElm.innerText = highscore;
     intervalid = setInterval(() => {
         render();
     }, 200);
+    timeintervalid = setInterval(() => {
+        timeElm.innerText = time;
+        let [min, sec] = time.split("-").map(Number);
+        if (sec == 59) {
+            min = min + 1;
+            sec = 0;
+        } else {
+            sec = sec + 1;
+        }
+        time = `${min}-${sec}`;
+        timeElm.innerText = time;
+    }, 1000)
 }
 
 function restartgame() {
@@ -119,16 +134,30 @@ function restartgame() {
     });
 
     modal.style.display = "none";
-    direction="down";
+    direction = "down";
     snake = [{ x: 10, y: 23 }];
-    food = {x:Math.floor(Math.random()*rows), y:Math.floor(Math.random()*cols)};
-    
-    highscoreElm.innerText=highscore;
-    score=0;
+    food = { x: Math.floor(Math.random() * rows), y: Math.floor(Math.random() * cols) };
+
+    highscoreElm.innerText = highscore;
+    score = 0;
+    time = `00-00`
+    timeElm.innerText = time;
 
     intervalid = setInterval(() => {
         render();
     }, 200);
+    timeintervalid = setInterval(() => {
+        timeElm.innerText = time;
+        let [min, sec] = time.split("-").map(Number);
+        if (sec == 59) {
+            min = min + 1;
+            sec = 0;
+        } else {
+            sec = sec + 1;
+        }
+        time = `${min}-${sec}`;
+        timeElm.innerText = time;
+    }, 1000)
 }
 
 startButton.addEventListener("click", startgame)
